@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Year 6 - Lesson 41 - Shape Properties - Engineer Nadeim</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Baloo+2:wght@400;500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3fb;--main:#1E5AA8;--teal:#00A896;--blue:#123B72;--purple:#7B61FF;--yellow:#F5B700;--green:#2AA876;--red:#F25F5C;--orange:#4D96FF;--gold:#F5B700;--text:#213547;--shadow:0 8px 32px rgba(30,90,168,0.15);}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito','Segoe UI',Arial,sans-serif;background:var(--bg);min-height:100vh;overflow-x:hidden;}
+.bg-shapes{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.shape{position:absolute;opacity:0.07;animation:float 7s ease-in-out infinite;}
+.shape:nth-child(1){width:130px;height:130px;background:var(--main);border-radius:50%;top:4%;left:3%;}
+.shape:nth-child(2){width:90px;height:90px;background:var(--teal);top:12%;right:5%;transform:rotate(45deg);}
+.shape:nth-child(3){width:70px;height:70px;background:var(--blue);border-radius:50%;bottom:20%;left:2%;}
+.shape:nth-child(4){width:100px;height:100px;background:var(--gold);bottom:8%;right:4%;clip-path:polygon(50% 0%,0% 100%,100% 100%);}
+.shape:nth-child(5){width:60px;height:60px;background:var(--orange);top:48%;left:1%;border-radius:30% 70% 70% 30%/30% 30% 70% 70%;}
+.shape:nth-child(6){width:55px;height:55px;background:var(--purple);top:35%;right:1%;transform:rotate(30deg);}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-18px);}}
+.header{background:linear-gradient(135deg,#1E5AA8 0%,#123B72 60%,#7B61FF 100%);padding:18px 20px 14px;text-align:center;position:relative;z-index:10;box-shadow:0 4px 20px rgba(30,90,168,0.35);}
+.brand{font-family:'Fredoka One',cursive;color:var(--yellow);font-size:1.1rem;letter-spacing:1px;}
+.brand-phone{color:rgba(255,255,255,0.85);font-size:0.78rem;font-weight:700;}
+.header-title{font-family:'Fredoka One',cursive;color:white;font-size:1.28rem;margin-top:4px;text-shadow:2px 2px 0 rgba(0,0,0,0.15);}
+.header-sub{color:rgba(255,255,255,0.9);font-size:0.82rem;font-weight:700;margin-top:2px;}
+.screen{display:none;position:relative;z-index:5;}
+.screen.active{display:block;}
+.intro-screen{min-height:calc(100vh - 110px);display:flex;align-items:center;justify-content:center;padding:30px 20px;}
+.intro-card{background:white;border-radius:28px;padding:36px 28px;box-shadow:var(--shadow);max-width:440px;width:100%;text-align:center;border:3px solid var(--yellow);}
+.intro-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:1.4rem;margin-bottom:10px;}
+.intro-desc{color:var(--text);font-size:0.9rem;line-height:1.7;margin-bottom:16px;}
+.intro-meta{display:flex;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.intro-chip{background:#e8f0ff;color:var(--blue);font-family:'Fredoka One',cursive;font-size:0.8rem;padding:7px 16px;border-radius:50px;}
+.btn-start{background:linear-gradient(135deg,var(--main),var(--orange));color:white;border:none;padding:15px 36px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1.2rem;cursor:pointer;width:100%;box-shadow:0 6px 20px rgba(232,65,24,0.35);transition:transform .15s;}
+.btn-start:hover{transform:translateY(-2px);}
+.btn-print-quiz{background:none;border:2px solid var(--main);color:var(--main);padding:11px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;cursor:pointer;width:100%;margin-top:10px;}
+.lesson-screen{padding:14px;max-width:720px;margin:0 auto;}
+.gr-banner{background:linear-gradient(135deg,var(--main),var(--orange));border-radius:18px;padding:16px 18px;margin-bottom:14px;text-align:center;color:white;}
+.gr-banner-title{font-family:'Fredoka One',cursive;font-size:1.3rem;}
+.gr-banner-sub{font-size:0.82rem;font-weight:700;opacity:.9;margin-top:4px;}
+.lesson-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;background:white;border-radius:18px;padding:11px 16px;box-shadow:var(--shadow);flex-wrap:wrap;}
+.topics-done{font-family:'Baloo 2',cursive;font-size:0.75rem;color:var(--main);background:#e8f0ff;padding:5px 11px;border-radius:50px;font-weight:700;}
+.btn-listen{background:linear-gradient(135deg,var(--teal),var(--main));color:white;border:none;padding:8px 15px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.78rem;cursor:pointer;transition:transform .15s;}
+.btn-listen:hover{transform:translateY(-1px);}
+.btn-listen.speaking{background:linear-gradient(135deg,var(--red),var(--purple));}
+.try-yourself{background:#F1EEFF;border:2px dashed var(--purple);border-radius:16px;padding:16px;margin:14px 0;}
+.try-yourself .ty-title-row{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.try-yourself .ty-title{font-family:'Fredoka One',cursive;color:var(--purple);font-size:0.95rem;}
+.ty-subtitle{font-family:'Baloo 2',cursive;font-size:0.78rem;color:#6b5fc7;font-weight:700;margin-bottom:12px;}
+.ty-q-card{background:white;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 3px 10px rgba(123,97,255,0.08);}
+.ty-q-card:last-child{margin-bottom:0;}
+.ty-q-card .ty-question{font-size:0.88rem;font-weight:800;color:#213547;margin-bottom:10px;}
+.ty-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ty-row input{flex:1;min-width:120px;padding:10px 14px;border:2px solid #e6e0fa;border-radius:10px;font-family:'Baloo 2',cursive;font-size:0.88rem;background:#faf9ff;}
+.ty-row input:focus{outline:none;border-color:var(--purple);}
+.ty-row button{background:var(--purple);color:white;border:none;padding:10px 20px;border-radius:10px;font-family:'Fredoka One',cursive;font-size:0.82rem;cursor:pointer;white-space:nowrap;}
+.ty-feedback{margin-top:8px;font-size:0.83rem;font-weight:700;display:none;}
+.ty-feedback.ok{color:#1e7b17;display:block;}
+.ty-feedback.bad{color:var(--red);display:block;}
+.ty-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.ty-row input{flex:1;min-width:120px;padding:9px 12px;border:2px solid #e6d8ab;border-radius:10px;font-family:'Baloo 2',cursive;font-size:0.9rem;}
+.ty-row button{background:var(--main);color:white;border:none;padding:9px 16px;border-radius:10px;font-family:'Fredoka One',cursive;font-size:0.8rem;cursor:pointer;}
+.ty-feedback{margin-top:8px;font-size:0.85rem;font-weight:700;display:none;}
+.ty-feedback.ok{color:#1e7b17;display:block;}
+.ty-feedback.bad{color:var(--red);display:block;}
+.fm-widget{background:#EAF2FF;border:2px dashed var(--orange);border-radius:16px;padding:16px;margin:14px 0;}
+.fm-title{font-family:'Fredoka One',cursive;color:#2f6fd6;font-size:0.9rem;margin-bottom:12px;text-align:center;}
+.fm-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.fm-box{background:white;border-radius:12px;padding:8px 10px;text-align:center;box-shadow:0 3px 8px rgba(77,150,255,0.15);min-width:64px;}
+.fm-box label{display:block;font-family:'Baloo 2',cursive;font-size:0.65rem;color:#8a96a8;margin-bottom:4px;}
+.fm-box input{width:56px;padding:5px;border:2px solid #dfe6f2;border-radius:8px;font-family:'Baloo 2',cursive;font-size:0.9rem;text-align:center;}
+.fm-box select{padding:5px;border:2px solid #dfe6f2;border-radius:8px;font-family:'Baloo 2',cursive;font-size:0.9rem;margin-bottom:4px;}
+.fm-output{background:#E4FBF7;}
+.fm-output div{font-family:'Fredoka One',cursive;font-size:1.3rem;color:#00806e;min-width:50px;transition:transform .2s;}
+.fm-arrow{font-size:1.2rem;color:#4D96FF;}
+.fm-run-btn{display:block;margin:0 auto;background:linear-gradient(135deg,#4D96FF,#1E5AA8);color:white;border:none;padding:10px 24px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;cursor:pointer;}
+.lesson-counter{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.92rem;}
+.lesson-progress-wrap{width:100%;height:10px;background:#fde8e4;border-radius:10px;margin-bottom:14px;overflow:hidden;}
+.lesson-progress-fill{height:100%;background:linear-gradient(90deg,var(--main),var(--orange));border-radius:10px;transition:width .4s ease;}
+.lesson-card{background:white;border-radius:22px;padding:22px 18px;box-shadow:var(--shadow);margin-bottom:12px;}
+.slide-title{font-family:'Fredoka One',cursive;font-size:1.18rem;color:var(--main);margin-bottom:14px;}
+.slide-body p{font-size:0.92rem;line-height:1.75;color:var(--text);margin-bottom:10px;}
+.slide-body strong{color:var(--main);}
+.info-box{border-radius:16px;padding:14px 16px;margin:12px 0;}
+.info-box.red{background:#fde8e4;border-left:5px solid var(--red);}
+.info-box.blue{background:#e8f0ff;border-left:5px solid var(--blue);}
+.info-box.teal{background:#e0f4ff;border-left:5px solid var(--teal);}
+.info-box.yellow{background:#fffbe6;border:2px solid var(--yellow);}
+.info-box.green{background:#e6f9e4;border-left:5px solid var(--green);}
+.info-box.orange{background:#fff4ee;border-left:5px solid var(--orange);}
+.info-box.purple{background:#f3eeff;border-left:5px solid var(--purple);}
+.ib-title{font-family:'Fredoka One',cursive;font-size:0.98rem;margin-bottom:8px;}
+.info-box.red .ib-title{color:var(--red);}
+.info-box.blue .ib-title{color:var(--blue);}
+.info-box.teal .ib-title{color:var(--teal);}
+.info-box.yellow .ib-title{color:#7d5a00;}
+.info-box.green .ib-title{color:#1e7b17;}
+.info-box.orange .ib-title{color:var(--orange);}
+.info-box.purple .ib-title{color:var(--purple);}
+.info-box p,.info-box li{font-size:0.88rem;line-height:1.7;color:var(--text);}
+.info-box ul,.info-box ol{margin-left:18px;}
+.ex-box{background:#fde8e4;border-left:5px solid var(--main);border-radius:14px;padding:13px 16px;margin:12px 0;}
+.ex-title{font-family:'Fredoka One',cursive;color:var(--main);font-size:0.95rem;margin-bottom:8px;}
+.ex-step{margin-bottom:5px;font-size:0.87rem;color:var(--text);}
+.math-line{font-family:'Courier New',monospace;font-size:0.96rem;font-weight:800;color:var(--blue);background:#e8f0ff;border-radius:8px;padding:7px 12px;margin:5px 0;display:inline-block;}
+.data-table{width:100%;border-collapse:collapse;margin:10px 0;}
+.data-table td{padding:7px 10px;font-size:0.85rem;font-weight:700;border-bottom:1px solid #eee;}
+.data-table td.a{color:var(--purple);}
+.data-table td.b{color:var(--main);text-align:right;}
+.lesson-nav{display:flex;gap:10px;margin-top:12px;}
+.btn-lesson{flex:1;border:none;padding:14px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:1rem;cursor:pointer;transition:transform .15s;}
+.btn-lesson.back{background:#fde8e4;color:var(--main);}
+.btn-lesson.fwd{background:linear-gradient(135deg,var(--teal),var(--blue));color:white;box-shadow:0 6px 18px rgba(0,151,230,0.3);}
+.btn-lesson:hover{transform:translateY(-2px);}
+.btn-lesson:disabled{opacity:.35;cursor:default;transform:none;}
+.ask-box{background:white;border-radius:20px;padding:16px 18px;box-shadow:var(--shadow);margin-top:14px;text-align:center;}
+.ask-box p{font-size:0.85rem;color:#636e72;font-weight:700;margin-bottom:10px;}
+.ask-box a{display:inline-block;background:linear-gradient(135deg,#25D366,#128C7E);color:white;text-decoration:none;padding:10px 20px;border-radius:50px;font-family:'Fredoka One',cursive;font-size:0.85rem;}
+@media print{
+  @page{size:A4;margin:12mm;}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important;color-adjust:exact !important;}
+  body{background:var(--bg) !important;}
+  .bg-shapes,.intro-screen,.lesson-top,.lesson-progress-wrap,.lesson-nav,.ask-box{display:none !important;}
+  #lessonScreen{display:block !important;}
+  .lesson-screen{max-width:100%;padding:0;margin:0;}
+  #printContainer{display:block !important;}
+  #lessonCardContent{display:none !important;}
+  .header{position:static !important;}
+  .print-page{page-break-after:always;padding-top:10px;}
+  .print-page:first-child{padding-top:0;}
+  .print-page:last-child{page-break-after:auto;}
+  .print-page .gr-banner{margin-bottom:12px;}
+  .try-yourself .ty-next-btn,.btn-listen,.ty-row button{display:none !important;}
+}
+#printContainer{display:none;}
+.course-progress{background:white;border-radius:16px;padding:10px 16px;margin-bottom:10px;box-shadow:var(--shadow);}
+.course-progress-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.course-progress-label{font-family:'Baloo 2',cursive;font-size:0.78rem;color:var(--main);font-weight:700;}
+.course-progress-pct{font-family:'Fredoka One',cursive;font-size:0.78rem;color:var(--teal);}
+.course-progress-bar{width:100%;height:8px;background:#eef3fb;border-radius:10px;overflow:hidden;}
+.course-progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--main));border-radius:10px;}
+</style>
+</head>
+<body>
+<div class="bg-shapes"><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+
+<div class="header">
+  <div class="brand">Engineer Nadeim</div>
+  <div class="brand-phone">01061782782</div>
+  <div class="header-title">Year 6 Maths - Lesson 41</div>
+  <div class="header-sub">Term 3 - Topic 12: Properties of Shapes</div>
+</div>
+
+<div id="introScreen" class="screen active">
+  <div class="intro-screen">
+    <div class="intro-card">
+      <div class="intro-title">Lesson 41: Shape Properties</div>
+      <div class="intro-desc">Learn how to classify quadrilaterals by their properties, decide if statements about shapes are true or false, and reason carefully about what a shape could be - including an interactive quadrilateral explorer to try out for yourself!</div>
+      <div class="intro-meta">
+        <div class="intro-chip">5 slides</div>
+        <div class="intro-chip">Lesson 41 of 51</div>
+      </div>
+      <button class="btn-start" onclick="_start()">Start</button>
+      <button class="btn-print-quiz" onclick="_printAll()">🖨️ Print this lesson (one slide per page)</button>
+    </div>
+  </div>
+</div>
+
+<div id="lessonScreen" class="screen">
+  <div class="lesson-screen">
+    <div class="course-progress">
+      <div class="course-progress-row">
+        <div class="course-progress-label">📚 Course Progress: Lesson 41 of 51</div>
+        <div class="course-progress-pct">80%</div>
+      </div>
+      <div class="course-progress-bar"><div class="course-progress-fill" style="width:80%;"></div></div>
+    </div>
+    <div class="gr-banner">
+      <div class="gr-banner-title">Lesson 41: Shape Properties</div>
+      <div class="gr-banner-sub">Learn it here, then open the quiz file when you're ready</div>
+    </div>
+    <div class="lesson-top">
+      <div class="lesson-counter">Slide <span id="lessonNum">1</span> of <span id="lessonTotal">1</span></div>
+      <div class="topics-done" id="topicsDone">0 of 5 topics done</div>
+      <button class="btn-listen" id="btnListen" onclick="_toggleSpeak()">🔊 Listen</button>
+    </div>
+    <div class="lesson-progress-wrap"><div class="lesson-progress-fill" id="lessonProgressFill"></div></div>
+    <div class="lesson-card" id="lessonCardContent"></div>
+    <div class="lesson-nav">
+      <button class="btn-lesson back" id="btnLessonBack" onclick="_lb()">Back</button>
+      <button class="btn-lesson fwd" id="btnLessonFwd" onclick="_lf()">Next</button>
+    </div>
+    <div class="ask-box">
+      <p>Stuck on something in this lesson? Send a message and describe what's confusing you.</p>
+      <a href="https://wa.me/201061782782?text=Hi%2C%20I%20need%20help%20understanding%20part%20of%20Lesson%2041%3A%20Shape%20Properties" target="_blank">Ask for help</a>
+    </div>
+    <div id="printContainer"></div>
+  </div>
+</div>
+
+<script>
+const _LS=[
+{t:"Types of quadrilaterals",h:`
+<div class="slide-body">
+<div class="info-box red"><div class="ib-title">Four-sided shapes, many properties</div>
+<p>A quadrilateral is any 4-sided shape. Different types (parallelogram, rhombus, kite, trapezium) are defined by their side lengths, parallel sides, and angles.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">What are the key properties of a rhombus?</div>
+<div class="ex-step">A rhombus has all 4 sides equal in length, and opposite sides are parallel.</div>
+<div class="ex-step">Answer: <span class="math-line">All sides equal, opposite sides parallel</span></div></div>
+<div class="fm-widget">
+  <div class="fm-title">🔧 Try the Quadrilateral Explorer yourself!</div>
+  <div class="fm-row">
+    <div class="fm-box">
+      <label>Choose a shape</label>
+      <select id="qeShape" onchange="_runQE()">
+        <option value="square">Square</option>
+        <option value="rectangle">Rectangle</option>
+        <option value="rhombus">Rhombus</option>
+        <option value="parallelogram">Parallelogram</option>
+        <option value="trapezium">Trapezium</option>
+        <option value="kite">Kite</option>
+      </select>
+    </div>
+  </div>
+  <div id="qeOutput" style="text-align:center;font-family:'Baloo 2',cursive;font-size:0.85rem;color:#213547;margin-top:10px;line-height:1.6;"></div>
+</div>
+<div class="try-yourself" id="ty-box-1">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-1"></div>
+</div>
+</div>`},
+
+{t:"True or false: quadrilateral properties",h:`
+<div class="slide-body">
+<div class="info-box teal"><div class="ib-title">Checking statements carefully</div>
+<p>Test each statement against the definitions - a shape may fit a description without being a special case of it.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">True or False: "A rectangle is a type of parallelogram."</div>
+<div class="ex-step">A parallelogram needs two pairs of parallel sides - a rectangle has this too, plus right angles.</div>
+<div class="ex-step">Answer: <span class="math-line">True</span></div></div>
+<div class="try-yourself" id="ty-box-2">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-2"></div>
+</div>
+</div>`},
+
+{t:"Diagonals and parallel sides",h:`
+<div class="slide-body">
+<div class="info-box purple"><div class="ib-title">Special diagonal properties</div>
+<p>In some quadrilaterals, the diagonals cross at right angles. In others, sides may not be parallel at all.</p></div>
+<svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:190px;height:auto;background:#F5FAFF;border-radius:14px;padding:10px;display:block;margin:10px auto;">
+  <polygon points="110,10 170,80 110,150 50,80" fill="#7B61FF" opacity="0.25" stroke="#1E5AA8" stroke-width="2"/>
+  <line x1="110" y1="10" x2="110" y2="150" stroke="#F25F5C" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="50" y1="80" x2="170" y2="80" stroke="#00A896" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="103" y="73" width="14" height="14" fill="none" stroke="#213547" stroke-width="1.5"/>
+  <text x="110" y="165" font-size="11" text-anchor="middle" font-family="Baloo 2, sans-serif" fill="#213547">Kite: diagonals meet at 90°</text>
+</svg>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">Which of these have diagonals that intersect at right angles: kite, parallelogram, rectangle, square?</div>
+<div class="ex-step">Check each shape's diagonal properties - kites and squares have diagonals meeting at 90°; parallelograms and rectangles (in general) don't.</div>
+<div class="ex-step">Answer: <span class="math-line">Kite and Square</span></div></div>
+<div class="try-yourself" id="ty-box-3">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-3"></div>
+</div>
+</div>`},
+
+{t:"Justifying answers about shapes",h:`
+<div class="slide-body">
+<div class="info-box orange"><div class="ib-title">Can we be certain?</div>
+<p>A shape might match one description but still fit several different shape names - only say a shape is definitely one type if no other shape also fits the clues given.</p></div>
+<div class="ex-box"><div class="ex-title">Worked example</div>
+<div class="ex-step">Zara says: "I'm thinking of a quadrilateral with two pairs of equal-length sides." Guy says it must be a kite. Is Guy correct?</div>
+<div class="ex-step">Kites do have two pairs of equal-length sides, but so do other shapes like rectangles and parallelograms.</div>
+<div class="ex-step">Answer: <span class="math-line">No - we can't tell for certain, it could be several different shapes</span></div></div>
+<div class="try-yourself" id="ty-box-4">
+<div class="ty-title-row"><div class="ty-title">✏️ Try it yourself</div></div>
+<div class="ty-subtitle">Answer these 3 quick questions to check your understanding</div>
+<div id="ty-list-4"></div>
+</div>
+</div>`},
+
+{t:"Summary: Shape Properties",h:`
+<div class="slide-body">
+<div class="info-box green"><div class="ib-title">What you've learned</div>
+<ul>
+<li>Different quadrilaterals are defined by their side lengths, parallel sides and angles.</li>
+<li>A rectangle IS a type of parallelogram - special cases still count as the general shape.</li>
+<li>Kites and squares have diagonals that meet at right angles.</li>
+<li>Only say a shape is definitely one type if no other shape could also fit the given clues.</li>
+</ul></div>
+<div class="ex-box"><div class="ex-title">Quick recap</div>
+<div class="ex-step">A rhombus has all sides equal and opposite sides parallel. Kites and squares have right-angle diagonals.</div></div>
+<div class="info-box yellow"><div class="ib-title">Well done!</div>
+<p>You've finished Lesson 41 of the Year 6 Maths course. Open the quiz file next to test what you've learned!</p></div>
+</div>`}
+];
+
+let _li=0;
+let _speaking=false;
+function _start(){document.getElementById('introScreen').classList.remove('active');document.getElementById('lessonScreen').classList.add('active');window.scrollTo(0,0);_rl();}
+function _rl(){
+  _stopSpeak();
+  const s=_LS[_li];
+  document.getElementById('lessonNum').textContent=_li+1;
+  document.getElementById('lessonTotal').textContent=_LS.length;
+  document.getElementById('lessonProgressFill').style.width=((_li+1)/_LS.length*100)+'%';
+  document.getElementById('topicsDone').textContent=_li+' of '+_LS.length+' topics done';
+  document.getElementById('lessonCardContent').innerHTML=`<div class="slide-title">${s.t}</div>${s.h}`;
+  _initAllTY();
+  document.getElementById('btnLessonBack').disabled=_li===0;
+  const f=document.getElementById('btnLessonFwd');
+  if(_li===_LS.length-1){f.textContent='Finish';f.disabled=true;document.getElementById('topicsDone').textContent=_LS.length+' of '+_LS.length+' topics done';}
+  else{f.textContent='Next';f.disabled=false;}
+  window.scrollTo(0,0);
+}
+function _lb(){if(_li>0){_li--;_rl();}}
+function _lf(){if(_li<_LS.length-1){_li++;_rl();}}
+
+function _stopSpeak(){
+  if('speechSynthesis' in window){ window.speechSynthesis.cancel(); }
+  _speaking=false;
+  const b=document.getElementById('btnListen');
+  if(b){ b.textContent='🔊 Listen'; b.classList.remove('speaking'); }
+}
+function _toggleSpeak(){
+  if(!('speechSynthesis' in window)){ alert('Sorry, your browser does not support read-aloud.'); return; }
+  if(_speaking){ _stopSpeak(); return; }
+  const card=document.getElementById('lessonCardContent');
+  const text=card.innerText || card.textContent;
+  const utter=new SpeechSynthesisUtterance(text);
+  utter.rate=0.95; utter.pitch=1.05; utter.lang='en-GB';
+  utter.onend=()=>{ _stopSpeak(); };
+  utter.onerror=()=>{ _stopSpeak(); };
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+  _speaking=true;
+  const b=document.getElementById('btnListen');
+  b.textContent='⏸ Stop'; b.classList.add('speaking');
+}
+
+const _TY = {
+  '1': [
+    {q:'True or False: A square is a type of rhombus.', a:'True'},
+    {q:'How many pairs of parallel sides does a trapezium have?', a:'1'},
+    {q:'True or False: A kite has all 4 sides the same length.', a:'False'}
+  ],
+  '2': [
+    {q:'True or False: The two angles between the different-length sides of a kite are equal.', a:'True'},
+    {q:'True or False: A rhombus has the same order of rotational symmetry as a square.', a:'False'},
+    {q:'True or False: All rectangles are parallelograms.', a:'True'}
+  ],
+  '3': [
+    {q:'Which quadrilateral has diagonals that always meet at right angles and all sides equal - rhombus or rectangle?', a:'rhombus'},
+    {q:'Does a parallelogram (that is not a rhombus) usually have diagonals meeting at 90°? (type "yes" or "no")', a:'no'},
+    {q:'Does a kite have diagonals meeting at 90°? (type "yes" or "no")', a:'yes'}
+  ],
+  '4': [
+    {q:'A quadrilateral has 2 pairs of equal-length sides. Is it definitely a kite? (type "yes" or "no")', a:'no'},
+    {q:'A quadrilateral has all sides equal AND all angles 90°. Is it definitely a square? (type "yes" or "no")', a:'yes'},
+    {q:'A quadrilateral has one pair of parallel sides only. Is it definitely a trapezium? (type "yes" or "no")', a:'yes'}
+  ]
+};
+
+function _renderTYList(id){
+  const pool = _TY[id];
+  const listEl = document.getElementById('ty-list-'+id);
+  if(!listEl) return;
+  let html = '';
+  pool.forEach((item,i)=>{
+    html += `<div class="ty-q-card">
+      <div class="ty-question">${i+1}. ${item.q}</div>
+      <div class="ty-row">
+        <input type="text" id="ty-input-${id}-${i}" placeholder="Your answer"/>
+        <button onclick="_checkTry('${id}',${i})">Check</button>
+      </div>
+      <div class="ty-feedback" id="ty-fb-${id}-${i}"></div>
+    </div>`;
+  });
+  listEl.innerHTML = html;
+}
+function _checkTry(id, i){
+  const item = _TY[id][i];
+  const input=document.getElementById('ty-input-'+id+'-'+i);
+  const fb=document.getElementById('ty-fb-'+id+'-'+i);
+  const given=(input.value||'').replace(/[,\s£]/g,'').toLowerCase().trim();
+  const correct=String(item.a).replace(/[,\s£]/g,'').toLowerCase().trim();
+  if(given===correct){
+    fb.className='ty-feedback ok';
+    fb.textContent='✅ Correct! Well done.';
+  }else{
+    fb.className='ty-feedback bad';
+    fb.textContent='❌ Not quite — the answer is '+item.a+'.';
+  }
+}
+function _initAllTY(){
+  Object.keys(_TY).forEach(id=>{ if(document.getElementById('ty-list-'+id)){ _renderTYList(id); } });
+  if(document.getElementById('qeOutput')){ _runQE(); }
+}
+
+const _quadData = {
+  square: "All 4 sides equal. Two pairs of parallel sides. All angles 90°. Diagonals meet at 90° and bisect each other.",
+  rectangle: "Two pairs of equal, parallel sides. All angles 90°. Diagonals are equal length but usually don't meet at 90°.",
+  rhombus: "All 4 sides equal. Two pairs of parallel sides. Diagonals meet at 90° and bisect each other.",
+  parallelogram: "Two pairs of equal, parallel sides. Opposite angles are equal. Diagonals usually don't meet at 90°.",
+  trapezium: "Only one pair of parallel sides. Side lengths and angles can vary.",
+  kite: "Two pairs of adjacent equal-length sides. One pair of equal angles. Diagonals meet at 90°."
+};
+function _runQE(){
+  const selEl = document.getElementById('qeShape');
+  const outEl = document.getElementById('qeOutput');
+  if(!selEl || !outEl) return;
+  outEl.textContent = _quadData[selEl.value] || '—';
+}
+
+function _printAll(){
+  const container = document.getElementById('printContainer');
+  let html = '';
+  _LS.forEach((s,i)=>{
+    html += `<div class="print-page">
+      <div class="gr-banner">
+        <div class="gr-banner-title">Lesson 41: Shape Properties</div>
+        <div class="gr-banner-sub">Slide ${i+1} of ${_LS.length}</div>
+      </div>
+      <div class="lesson-card">
+        <div class="slide-title">${s.t}</div>
+        ${s.h}
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+  container.querySelectorAll('[id^="ty-list-"]').forEach(el=>{
+    const bid = el.id.replace('ty-list-','');
+    if(_TY[bid]){
+      let h='';
+      _TY[bid].forEach((item,i)=>{
+        h += `<div class="ty-q-card"><div class="ty-question">${i+1}. ${item.q}</div><div class="ty-row"><input placeholder="Your answer"/></div></div>`;
+      });
+      el.innerHTML = h;
+    }
+  });
+  container.querySelectorAll('[id]').forEach(el=>{ el.id = 'print-'+el.id; });
+  setTimeout(()=>{ window.print(); }, 150);
+}
+</script>
+</body>
+</html>
